@@ -16,7 +16,11 @@ app.use(cors());
 app.use(express.json());
 
 // Criar pasta de uploads se não existir
-const uploadDir = path.join(__dirname, '../../uploads');
+const isProductionVolume = fs.existsSync('/var/data');
+const uploadDir = isProductionVolume
+  ? '/var/data/uploads'
+  : path.join(__dirname, '../../uploads');
+
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
